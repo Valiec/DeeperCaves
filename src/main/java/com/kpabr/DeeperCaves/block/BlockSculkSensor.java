@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
-//import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import java.util.Random;
@@ -69,6 +69,12 @@ public class BlockSculkSensor extends Block implements ITileEntityProvider {
 	public boolean canSilkHarvest()
 	{
 		return true;
+	}
+
+	@Override
+	public int getExpDrop(IBlockAccess world, int metadata, int fortune)
+	{
+		return 5;
 	}
 
 	public boolean isOpaqueCube()

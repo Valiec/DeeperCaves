@@ -81,6 +81,12 @@ public class BlockSculkBone extends BlockRotatedPillar {
     }
 
     @Override
+    public int getExpDrop(IBlockAccess world, int metadata, int fortune)
+    {
+        return 3;
+    }
+
+    @Override
     public Item getItemDropped(int par1, Random par2Random, int par3)
     {
         return null;
