@@ -1,6 +1,7 @@
 package com.kpabr.DeeperCaves.block;
 
 import com.kpabr.DeeperCaves.DeeperBlocks;
+import com.kpabr.DeeperCaves.DeeperMaterials;
 import com.kpabr.DeeperCaves.SculkActivation;
 import com.kpabr.DeeperCaves.entity.TileEntitySculkActivatable;
 import cpw.mods.fml.relauncher.Side;
@@ -64,6 +65,41 @@ public class BlockSculkTendril extends Block {
 
 	}
 
+	@Override
+	public boolean canPlaceBlockAt(World world, int x, int y, int z)
+	{
+		return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
+	}
+
+	//must be above another tendril or a solid sculk block
+	@Override
+	public boolean canBlockStay(World world, int x, int y, int z)
+	{
+		Block support = world.getBlock(x, y - 1, z);
+		return (support instanceof BlockSculkTendril) || (support.getMaterial() == DeeperMaterials.sculk && World.doesBlockHaveSolidTopSurface(world, x, y - 1, z));
+	}
+
+	@Override
+	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
+		if (this.canBlockStay(world, x, y, z))
+		{
+			int meta = world.getBlockMetadata(x, y, z);
+
+			if(y < 255 && world.getBlock(x, y+1, z) instanceof BlockSculkTendril) {
+				world.setBlockMetadataWithNotify(x, y, z, meta | 4, 2);
+			}
+			else if(y < 255 && (meta & 1) != 0
+					&& !(world.getBlock(x, y+1, z) instanceof BlockSculkTendril)) {
+				world.setBlockMetadataWithNotify(x, y, z, meta & ~4, 2);
+			}
+		}
+		else
+		{
+			this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
+			world.setBlockToAir(x, y, z);
+		}
+	}
+
 	public boolean isOpaqueCube()
 	{
 		return false;
@@ -96,19 +132,6 @@ public class BlockSculkTendril extends Block {
 		}
 		else {
 			return ((j & 4) == 0) ? this.iconTop : this.icon;
-		}
-	}
-
-	@Override
-	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
-		int meta = world.getBlockMetadata(x, y, z);
-
-		if(y < 255 && world.getBlock(x, y+1, z) instanceof BlockSculkTendril) {
-			world.setBlockMetadataWithNotify(x, y, z, meta | 4, 2);
-		}
-		else if(y < 255 && (meta & 1) != 0
-				&& !(world.getBlock(x, y+1, z) instanceof BlockSculkTendril)) {
-			world.setBlockMetadataWithNotify(x, y, z, meta & ~4, 2);
 		}
 	}
 
