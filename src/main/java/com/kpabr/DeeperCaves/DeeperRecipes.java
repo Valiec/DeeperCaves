@@ -4,6 +4,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -12,7 +13,7 @@ public class DeeperRecipes {
     public void setupShapedCrafting()
     {
         /*Registering shaped crafting recipes in GameRegistry*/
-        GameRegistry.addRecipe(new ItemStack(DeeperBlocks.silverBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', DeeperItems.silverIngot);
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperBlocks.silverBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', "ingotSilver"));
         
         GameRegistry.addRecipe(new ItemStack(DeeperBlocks.sapphireBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', DeeperItems.sapphireGem);
         GameRegistry.addRecipe(new ItemStack(DeeperBlocks.aquamarineBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', DeeperItems.aquamarine);
@@ -40,9 +41,9 @@ public class DeeperRecipes {
 
         GameRegistry.addRecipe(new ItemStack(DeeperItems.ametrineCharm, 1), " X ", "XYX", " X ", 'X', DeeperItems.tenebriumIngot, 'Y', DeeperItems.ametrineGem);
 
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.featherCharm, 1), " X ", "XYX", " X ", 'X', DeeperItems.silverIngot, 'Y', DeeperItems.sapphireGem);
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.featherCharm, 1), " X ", "XYX", " X ", 'X', "ingotSilver", 'Y', DeeperItems.sapphireGem));
 
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.waterCharm, 1), " X ", "XYX", " X ", 'X', DeeperItems.silverIngot, 'Y', DeeperItems.aquamarine);
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.waterCharm, 1), " X ", "XYX", " X ", 'X', "ingotSilver", 'Y', DeeperItems.aquamarine));
         
         GameRegistry.addRecipe(new ItemStack(DeeperBlocks.vesperiteBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', DeeperItems.vesperiteGem);
         
@@ -74,13 +75,13 @@ public class DeeperRecipes {
         GameRegistry.addRecipe(new ItemStack(DeeperItems.ametrineTippedSilverSword, 1), "XYX", 'X', DeeperItems.ametrineGem, 'Y', DeeperItems.silverSword);
         GameRegistry.addRecipe(new ItemStack(DeeperItems.ametrineTippedSilverHoe, 1), "XYX", 'X', DeeperItems.ametrineGem, 'Y', DeeperItems.silverHoe);
         
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverPickaxe, 1), "XXX", " Y ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverAxe, 1), "XX ", "XY ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverAxe, 1), " XX", " YX", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverShovel, 1), " X ", " Y ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverSword, 1), " X ", " X ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverHoe, 1), " XX", " Y ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
-        GameRegistry.addRecipe(new ItemStack(DeeperItems.silverHoe, 1), "XX ", " Y ", " Y ", 'X', DeeperItems.silverIngot, 'Y', Items.stick);
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverPickaxe, 1), "XXX", " Y ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverAxe, 1), "XX ", "XY ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverAxe, 1), " XX", " YX", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverShovel, 1), " X ", " Y ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverSword, 1), " X ", " X ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverHoe, 1), " XX", " Y ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
+        GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(DeeperItems.silverHoe, 1), "XX ", " Y ", " Y ", 'X', "ingotSilver", 'Y', Items.stick));
         
         GameRegistry.addRecipe(new ItemStack(DeeperBlocks.rubyBlock, 1), "ZZZ", "ZZZ", "ZZZ", 'Z', DeeperItems.ruby);
 
