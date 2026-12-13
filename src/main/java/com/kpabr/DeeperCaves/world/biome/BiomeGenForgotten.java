@@ -14,6 +14,10 @@ public class BiomeGenForgotten extends BiomeGenDeeperCavesBase
     public BiomeGenForgotten(int biomeID)
     {
         super(biomeID);
+        this.spawnableMonsterList.clear();
+        this.spawnableCreatureList.clear();
+        this.spawnableWaterCreatureList.clear();
+        this.spawnableCaveCreatureList.clear();
     	this.biomeName = "Forgotten";
         this.topBlock = Blocks.bedrock;
         this.fillerBlock = DeeperBlocks.forgottenStone;

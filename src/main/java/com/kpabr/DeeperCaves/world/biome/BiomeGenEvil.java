@@ -14,6 +14,10 @@ public class BiomeGenEvil extends BiomeGenDeeperCavesBase
     public BiomeGenEvil(int biomeID)
     {
         super(biomeID);
+        this.spawnableMonsterList.clear();
+        this.spawnableCreatureList.clear();
+        this.spawnableWaterCreatureList.clear();
+        this.spawnableCaveCreatureList.clear();
     	this.biomeName = "Evil";
         this.fillerBlock = DeeperBlocks.forgottenStone;
         this.theBiomeDecorator = new EvilDecorator();
