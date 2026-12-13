@@ -822,7 +822,7 @@ public class DeeperBlocks {
         DeeperBlocks.magmaStone = new BlockMagmaStone(Material.rock).setBlockTextureName("deepercaves:magma_stone").setBlockName("magma_stone").setHardness(2.2F).setResistance(10.0F).setCreativeTab(DeeperCaves.tabDeeperCaves);
         
         DeeperBlocks.rottenPlanks = new BlockBase(Material.wood).setStepSound(Block.soundTypeWood).setBlockTextureName("deepercaves:rotting_planks").setBlockName("rotten_planks").setHardness(1.2F).setResistance(5.0F).setCreativeTab(DeeperCaves.tabDeeperCaves);
-        DeeperBlocks.rottenDoor = new BlockDoorBase(Material.wood).setStepSound(Block.soundTypeWood).setBlockTextureName("deepercaves:rotting_door").setBlockName("rotten_door").setLightOpacity(0).setHardness(1.2F).setResistance(5.0F);
+        DeeperBlocks.rottenDoor = new BlockDoorBase(Material.wood, DeeperItems.rottenDoor).setStepSound(Block.soundTypeWood).setBlockTextureName("deepercaves:rotting_door").setBlockName("rotten_door").setLightOpacity(0).setHardness(1.2F).setResistance(5.0F);
         DeeperBlocks.rottenTrapdoor = new BlockTrapdoorBase(Material.wood).setStepSound(Block.soundTypeWood).setBlockTextureName("deepercaves:rotting_trapdoor").setBlockName("rotten_trapdoor").setLightOpacity(0).setHardness(1.2F).setResistance(5.0F).setCreativeTab(DeeperCaves.tabDeeperCaves);
         DeeperBlocks.rottenLadder = new BlockLadderBase(Material.wood).setStepSound(Block.soundTypeWood).setBlockTextureName("deepercaves:rotting_ladder").setBlockName("rotten_ladder").setLightOpacity(0).setHardness(1.2F).setResistance(5.0F).setCreativeTab(DeeperCaves.tabDeeperCaves);
 
